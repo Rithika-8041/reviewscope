@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * ReviewScope design tokens: an evening-blue page, a lighter blue for the few
+ * raised surfaces, off-white text. Colour carries meaning only where it must:
+ *   signal (light blue) = actions and neutral data
+ *   pos / neg           = sentiment only (validated teal/rose pair: CVD-safe,
+ *                         ≥ 4.5:1 text contrast on ink and panel)
+ */
+@theme {
+  --color-ink: #0b1a33;
+  --color-ink-deep: #081429;
+  --color-panel: rgb(17 36 67 / 0.55);
+  --color-panel-2: #173058;
+  --color-line: #2a4573;
+  --color-line-soft: #1d335a;
+  --color-paper: #e8eef8;
+  --color-muted: #9fb1cd;
+  --color-faint: #7f94b5;
+  --color-signal: #8cc2ff;
+  --color-signal-deep: #4f8fe0;
+  --color-topic: #a08bff;
+  --color-pos: #38a8c8;
+  --color-neg: #d8677a;
+  --color-warn: #f0c36a;
+
+  --font-display: "Literata Variable", ui-serif, Georgia, serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-panel: 0.875rem;
+  --radius-tile: 0.5rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #020409;
+}
+
+/* Black at the top fading into deep blue. A fixed layer behind the page rather
+   than background-attachment: fixed, which iOS Safari ignores. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #020409 0%, #050d20 40%, #0b1f4a 100%);
+}
+
+body {
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(140 194 255 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The verdict bar grows once when results appear: the page's one moment of motion. */
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.verdict-bar {
+  transform-origin: left;
+  animation: bar-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes progress-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.progress-sweep {
+  animation: progress-sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verdict-bar,
+  .progress-sweep {
+    animation: none;
+  }
+}

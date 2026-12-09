@@ -1,0 +1,21 @@
+# --- Web API (Phase 1) ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4
+
+# --- Scraping (Phase 2) ---
+requests>=2.32
+beautifulsoup4>=4.12
+
+# --- NLP (Phase 3) ---
+nltk>=3.9
+
+# --- Text representation (Phase 4) ---
+numpy>=1.26
+scikit-learn>=1.5
+
+# --- Sentiment model persistence (Phase 5) ---
+joblib>=1.4
+
+# --- Dashboard exports (Phase 7) ---
+pandas>=2.2
